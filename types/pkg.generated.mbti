@@ -53,13 +53,13 @@ pub fn FileMode::compare(Self, Self) -> Int32
 pub fn FileMode::equal(Self, Self) -> Bool
 pub fn FileMode::from_int(Int32) -> Self
 pub fn FileMode::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn FileMode::ge(Self, Self) -> Bool
+pub fn FileMode::gt(Self, Self) -> Bool
 pub fn FileMode::hash(Self) -> Int32
 pub fn FileMode::hash_combine(Self, Hasher) -> Unit
+pub fn FileMode::le(Self, Self) -> Bool
+pub fn FileMode::lt(Self, Self) -> Bool
 pub fn FileMode::not_equal(Self, Self) -> Bool
-pub fn FileMode::op_ge(Self, Self) -> Bool
-pub fn FileMode::op_gt(Self, Self) -> Bool
-pub fn FileMode::op_le(Self, Self) -> Bool
-pub fn FileMode::op_lt(Self, Self) -> Bool
 pub fn FileMode::output(Self, &Logger) -> Unit
 pub fn FileMode::to_int(Self) -> Int32
 pub fn FileMode::to_json(Self) -> @json.Json
@@ -71,13 +71,13 @@ pub(all) struct Ptime(Int32)
 pub fn Ptime::compare(Self, Self) -> Int32
 pub fn Ptime::equal(Self, Self) -> Bool
 pub fn Ptime::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Ptime::ge(Self, Self) -> Bool
+pub fn Ptime::gt(Self, Self) -> Bool
 pub fn Ptime::hash(Self) -> Int32
 pub fn Ptime::hash_combine(Self, Hasher) -> Unit
+pub fn Ptime::le(Self, Self) -> Bool
+pub fn Ptime::lt(Self, Self) -> Bool
 pub fn Ptime::not_equal(Self, Self) -> Bool
-pub fn Ptime::op_ge(Self, Self) -> Bool
-pub fn Ptime::op_gt(Self, Self) -> Bool
-pub fn Ptime::op_le(Self, Self) -> Bool
-pub fn Ptime::op_lt(Self, Self) -> Bool
 pub fn Ptime::to_json(Self) -> @json.Json
 
 // Type aliases

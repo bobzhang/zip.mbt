@@ -5,7 +5,3 @@ import {
   "bobzhang/zip/deflate/internal/lz77",
   "bobzhang/zip/checksum/adler32",
 }
-
-options(
-  "is-main": false,
-)

@@ -8,7 +8,6 @@ import {
 } for "test"
 
 options(
-  "is-main": false,
   "pre-build": [
     {
       "command": "node tar/tar_embed.js --input $input --name test1_simple_tar --output $output",
