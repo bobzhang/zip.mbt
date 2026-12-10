@@ -12,7 +12,7 @@ pub(all) struct Fpath(String)
 pub extend Fpath with Eq::{not_equal, equal}
 
 ///|
-pub extend Fpath with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Fpath with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend Fpath with @json.FromJson::{from_json}

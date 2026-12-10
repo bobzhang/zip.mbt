@@ -2,7 +2,3 @@ import {
   "bobzhang/zip/file",
   "bobzhang/zip/types",
 }
-
-options(
-  "is-main": false,
-)

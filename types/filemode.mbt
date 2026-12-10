@@ -9,7 +9,7 @@ pub(all) struct FileMode(Int32)
 pub extend FileMode with Eq::{not_equal, equal}
 
 ///|
-pub extend FileMode with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend FileMode with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend FileMode with ToJson::{to_json}

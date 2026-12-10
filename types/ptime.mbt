@@ -22,7 +22,7 @@ pub(all) struct Ptime(Int32)
 pub extend Ptime with Eq::{not_equal, equal}
 
 ///|
-pub extend Ptime with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Ptime with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend Ptime with ToJson::{to_json}
