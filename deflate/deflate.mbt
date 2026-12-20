@@ -179,15 +179,15 @@ priv struct InflateDecoder {
 
 ///|
 /// Create a new inflate decoder
-fn InflateDecoder::new(
+fn InflateDecoder::InflateDecoder(
   src_view : BytesView,
   decompressed_size : Int32?,
 ) -> InflateDecoder {
   let len = src_view.length()
   let src_max = len - 1
   let dst = match decompressed_size {
-    Some(size) => @bytebuf.new(size_hint=size, fixed=true)
-    None => @bytebuf.new(size_hint=len * 3)
+    Some(size) => @bytebuf.ByteBuf(size_hint=size, fixed=true)
+    None => @bytebuf.ByteBuf(size_hint=len * 3)
   }
   {
     src: src_view,
@@ -196,8 +196,8 @@ fn InflateDecoder::new(
     src_bits: 0,
     src_bits_len: 0,
     dst,
-    dyn_litlen: @huffman.HuffmanDecoder::new(),
-    dyn_dist: @huffman.HuffmanDecoder::new(),
+    dyn_litlen: @huffman.HuffmanDecoder(),
+    dyn_dist: @huffman.HuffmanDecoder(),
   }
 }
 
@@ -469,7 +469,7 @@ fn inflate_loop(decoder : InflateDecoder) -> Bytes raise {
 /// Errors: raises on malformed block headers, invalid Huffman codes, or truncated input.
 pub fn inflate(src_view : BytesView, decompressed_size? : Int32) -> Bytes raise {
   // Directly construct decoder from view (avoid intermediate copy)
-  let decoder = InflateDecoder::new(src_view, decompressed_size)
+  let decoder = InflateDecoder(src_view, decompressed_size)
   inflate_loop(decoder)
 }
 
@@ -521,7 +521,7 @@ pub fn deflate_stored(data : BytesView) -> Bytes raise {
   }
   // Single block (always final)
   let result_size = 1 + 4 + len
-  let buffer = @bytebuf.new(size_hint=result_size)
+  let buffer = @bytebuf.ByteBuf(size_hint=result_size)
   buffer.write_byte((0b00000001).to_byte()) // BFINAL=1, BTYPE=00
   // LEN (little-endian)
   buffer.write_byte((len & 0xFF).to_byte())
@@ -654,7 +654,7 @@ fn build_canonical_huffman(
   lengths : Array[Int32],
   max_sym : Int32,
 ) -> HuffmanEncoder {
-  let encoder = @huffman.HuffmanEncoder::new()
+  let encoder = @huffman.HuffmanEncoder()
   let count = Array::make(16, 0)
   for i = 0; i <= max_sym; i = i + 1 {
     let len = lengths[i]
@@ -919,7 +919,7 @@ priv struct FrequencyCounter {
 }
 
 ///|
-fn FrequencyCounter::new() -> FrequencyCounter {
+fn FrequencyCounter::FrequencyCounter() -> FrequencyCounter {
   { litlen_freqs: Array::make(286, 0), dist_freqs: Array::make(30, 0), }
 }
 
@@ -959,7 +959,7 @@ fn FrequencyCounter::add_end_of_block(self : FrequencyCounter) -> Unit {
 //   len : Int,
 //   is_final : Bool,
 // ) -> Bytes {
-//   let output = @bytebuf.new(len * 2, false)
+//   let output = @bytebuf.ByteBuf(len * 2, false)
 //   let writer = @bitstream.BitWriter::new(output)
 //   let header = if is_final { 0b011 } else { 0b010 }
 //   writer.write_bits(header, 3)
@@ -1014,9 +1014,9 @@ pub fn deflate_fixed(
 ) -> Bytes {
   let len = data.length()
   if len == 0 {
-    let output = @bytebuf.new(size_hint=10)
+    let output = @bytebuf.ByteBuf(size_hint=10)
     let header = if is_final { 0b011 } else { 0b010 }
-    let writer = @bitstream.BitWriter::new(output)
+    let writer = @bitstream.BitWriter(output)
     writer
     ..write_bits(header, 3)
     ..write_literal_symbol(
@@ -1027,8 +1027,8 @@ pub fn deflate_fixed(
   }
   let hash_head = Array::make(@lz77.hash_size, @lz77.no_pos)
   let hash_prev = Array::make(@lz77.window_size, 0)
-  let output = @bytebuf.new(size_hint=len * 2)
-  let writer = @bitstream.BitWriter::new(output)
+  let output = @bytebuf.ByteBuf(size_hint=len * 2)
+  let writer = @bitstream.BitWriter(output)
   let header = if is_final { 0b011 } else { 0b010 }
   writer.write_bits(header, 3)
   let max_pos = len - @lz77.min_match_len
@@ -1183,8 +1183,8 @@ pub fn deflate_dynamic(
   /// Returns: A complete DEFLATE block (header + compressed payload).
   let len = data.length()
   if len == 0 {
-    let output = @bytebuf.new(size_hint=10)
-    let writer = @bitstream.BitWriter::new(output)
+    let output = @bytebuf.ByteBuf(size_hint=10)
+    let writer = @bitstream.BitWriter(output)
     // For empty input we emit a (possibly final) *fixed* Huffman block (BTYPE=01).
     // Rationale: avoids building dynamic trees & keeps a canonical minimal representation.
     // Previous implementation (before BytesView refactor) used fixed here; restoring to
@@ -1202,7 +1202,7 @@ pub fn deflate_dynamic(
   // Step 1: Run LZ77 and collect frequencies directly on BytesView (no copy)
   let hash_head = Array::make(@lz77.hash_size, @lz77.no_pos)
   let hash_prev = Array::make(@lz77.window_size, 0)
-  let freqs = FrequencyCounter::new()
+  let freqs = FrequencyCounter()
   let max_symbols = len + 1000
   let symbols = Array::make(max_symbols, 0)
   let mut sym_idx = 0
@@ -1313,7 +1313,7 @@ pub fn deflate_dynamic(
   }
   let hdist = if dist_max == 0 && dist_lengths[0] == 0 {
     dist_lengths[0] = 1
-    dist_encoder = @huffman.HuffmanEncoder::new()
+    dist_encoder = @huffman.HuffmanEncoder()
     dist_encoder.set(0, @huffman.sym_info_make(0, 1))
     0
   } else {
@@ -1330,8 +1330,8 @@ pub fn deflate_dynamic(
   let codelen_encoder = build_canonical_huffman(codelen_lengths, 18)
 
   // Step 5: Write dynamic block
-  let output = @bytebuf.new(size_hint=len * 2)
-  let writer = @bitstream.BitWriter::new(output)
+  let output = @bytebuf.ByteBuf(size_hint=len * 2)
+  let writer = @bitstream.BitWriter(output)
   let header = if is_final { 0b101 } else { 0b100 }
   writer.write_bits(header, 3)
   write_dynamic_header(
@@ -1502,7 +1502,7 @@ pub fn zlib_compress(
     Some(DeflateLevel::Default) | None => (8, 1024, 2)
     Some(DeflateLevel::Best) => (32, 4096, 3)
   }
-  let output = @bytebuf.new(size_hint=len + 100)
+  let output = @bytebuf.ByteBuf(size_hint=len + 100)
 
   // Write CMF (Compression Method and Flags)
   // Bits 0-3: CM (compression method) = 8 for deflate

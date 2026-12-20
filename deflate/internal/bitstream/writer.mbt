@@ -9,7 +9,7 @@ struct BitWriter {
 
 ///|
 /// Create a new BitWriter
-pub fn BitWriter::new(dst : @bytebuf.ByteBuf) -> BitWriter {
+pub fn BitWriter::BitWriter(dst : @bytebuf.ByteBuf) -> BitWriter {
   { dst, bits: 0, bits_len: 0, }
 }
 

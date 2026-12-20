@@ -33,7 +33,7 @@ struct BitReader {
 }
 
 ///|
-fn BitReader::new(bytes : BytesView) -> BitReader {
+fn BitReader::BitReader(bytes : BytesView) -> BitReader {
   { bytes, len: bytes.length(), pos: 0, bitbuf: 0, bitcount: 0, }
 }
 
@@ -112,7 +112,7 @@ struct BlockMetadata {
 
 ///|
 fn inspect_first_block(bytes : BytesView) -> BlockMetadata raise {
-  let reader = BitReader::new(bytes)
+  let reader = BitReader(bytes)
   let is_final = reader.read_bits(1) == 1
   let block_type = reader.read_bits(2)
   let mut stored_len = 0
@@ -139,7 +139,7 @@ fn repeat_slice(data : Bytes, times : Int32) -> Bytes {
   if times == 0 || len == 0 {
     return b""
   }
-  let buf = @bytebuf.new(size_hint=len * times)
+  let buf = @bytebuf.ByteBuf(size_hint=len * times)
   let view = data[0:len]
   for _i = 0; _i < times; _i = _i + 1 {
     buf.write_bytesview(view)
@@ -149,7 +149,7 @@ fn repeat_slice(data : Bytes, times : Int32) -> Bytes {
 
 ///|
 fn make_incrementing(len : Int32) -> Bytes {
-  let buf = @bytebuf.new(size_hint=if len == 0 { 1 } else { len })
+  let buf = @bytebuf.ByteBuf(size_hint=if len == 0 { 1 } else { len })
   for i = 0; i < len; i = i + 1 {
     buf.write_byte((i & 0xFF).to_byte())
   }
@@ -158,7 +158,7 @@ fn make_incrementing(len : Int32) -> Bytes {
 
 ///|
 fn make_mixed(len : Int32) -> Bytes {
-  let buf = @bytebuf.new(size_hint=if len == 0 { 1 } else { len })
+  let buf = @bytebuf.ByteBuf(size_hint=if len == 0 { 1 } else { len })
   for i = 0; i < len; i = i + 1 {
     if i % 128 < 96 {
       buf.write_byte(if i % 2 == 0 { b'A' } else { b'B' })
@@ -277,13 +277,13 @@ test "deflate_concatenation_roundtrip" {
   assert_eq(dec_a, part_a)
   assert_eq(dec_b, part_b)
   let combined = {
-    let buf = @bytebuf.new(size_hint=part_a.length() + part_b.length())
+    let buf = @bytebuf.ByteBuf(size_hint=part_a.length() + part_b.length())
     buf.write_bytesview(part_a)
     buf.write_bytesview(part_b)
     buf.contents()
   }
   let merged_decoded = {
-    let buf = @bytebuf.new(size_hint=dec_a.length() + dec_b.length())
+    let buf = @bytebuf.ByteBuf(size_hint=dec_a.length() + dec_b.length())
     buf.write_bytesview(dec_a)
     buf.write_bytesview(dec_b)
     buf.contents()

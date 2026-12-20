@@ -24,7 +24,7 @@ A mutable, growable byte buffer.
 
 ### Functions
 
-#### `ByteBuf::new(size : Int, exact : Bool) -> ByteBuf`
+#### `ByteBuf(size : Int, exact : Bool) -> ByteBuf`
 
 Create a new byte buffer.
 - If `exact` is true, allocates exactly `size` bytes (non-growable)
