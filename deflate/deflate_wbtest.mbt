@@ -62,7 +62,7 @@ test "deflate_fixed_with_repetition" {
 
 ///|
 test "deflate_fixed_all_same" {
-  let buf = @bytebuf.new(size_hint=100)
+  let buf = @bytebuf.ByteBuf(size_hint=100)
   for i = 0; i < 100; i = i + 1 {
     buf.write_byte(b'a')
   }
@@ -101,7 +101,7 @@ test "deflate_dynamic_with_repetition" {
 
 ///|
 test "deflate_dynamic_highly_compressible" {
-  let buf = @bytebuf.new(size_hint=200)
+  let buf = @bytebuf.ByteBuf(size_hint=200)
   for i = 0; i < 200; i = i + 1 {
     buf.write_byte(b'a')
   }

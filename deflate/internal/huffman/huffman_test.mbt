@@ -1,7 +1,7 @@
 ///|
 /// Huffman decoder tests
 test "huffman_decoder_creation" {
-  let decoder = @huffman.HuffmanDecoder::new()
+  let decoder = @huffman.HuffmanDecoder()
   json_inspect(
     (decoder.counts_length(), decoder.symbols_length(), decoder.max_sym()),
     content=[16, 288, 0],
@@ -36,13 +36,13 @@ test "fixed_dist_decoder_setup" {
 ///|
 /// Huffman encoder tests
 test "huffman_encoder_creation" {
-  let encoder = @huffman.HuffmanEncoder::new()
+  let encoder = @huffman.HuffmanEncoder()
   json_inspect((encoder.codes_length(), encoder.max_sym()), content=[288, 0])
 }
 
 ///|
 test "huffman_encoder_set_get" {
-  let encoder = @huffman.HuffmanEncoder::new()
+  let encoder = @huffman.HuffmanEncoder()
   // Set code for symbol 65 ('A'): code=0b101, length=3
   let info = @huffman.sym_info_make(0b101, 3)
   encoder.set(65, info)

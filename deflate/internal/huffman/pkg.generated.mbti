@@ -22,19 +22,19 @@ pub fn sym_info_make(Int32, Int32) -> Int32
 
 // Types and methods
 type HuffmanDecoder
+pub fn HuffmanDecoder::HuffmanDecoder() -> Self
 pub fn HuffmanDecoder::count(Self, Int32) -> Int32
 pub fn HuffmanDecoder::counts_length(Self) -> Int32
 pub fn HuffmanDecoder::init_from_lengths(Self, Array[Int32], Int32, Int32) -> Unit
 pub fn HuffmanDecoder::max_sym(Self) -> Int32
-pub fn HuffmanDecoder::new() -> Self
 pub fn HuffmanDecoder::symbol(Self, Int32) -> Int32
 pub fn HuffmanDecoder::symbols_length(Self) -> Int32
 
 type HuffmanEncoder
+pub fn HuffmanEncoder::HuffmanEncoder() -> Self
 pub fn HuffmanEncoder::codes_length(Self) -> Int32
 pub fn HuffmanEncoder::get(Self, Int32) -> Int32
 pub fn HuffmanEncoder::max_sym(Self) -> Int32
-pub fn HuffmanEncoder::new() -> Self
 pub fn HuffmanEncoder::set(Self, Int32, Int32) -> Unit
 
 // Type aliases

@@ -7,10 +7,10 @@ package "bobzhang/zip/deflate/internal/bytebuf"
 
 // Types and methods
 type ByteBuf
+#as_free_fn
+pub fn ByteBuf::ByteBuf(size_hint~ : Int32, fixed? : Bool) -> Self
 pub fn ByteBuf::contents(Self) -> Bytes
 pub fn ByteBuf::length(Self) -> Int32
-#as_free_fn
-pub fn ByteBuf::new(size_hint~ : Int32, fixed? : Bool) -> Self
 pub fn ByteBuf::recopy(Self, Int32, Int32) -> Unit
 pub fn ByteBuf::write_byte(Self, Byte) -> Unit
 pub fn ByteBuf::write_bytes(Self, Bytes) -> Unit

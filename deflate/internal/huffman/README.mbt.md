@@ -65,7 +65,7 @@ Pre-built trees for DEFLATE fixed Huffman blocks.
 
 #### Decoder Functions
 
-##### `HuffmanDecoder::new() -> HuffmanDecoder`
+##### `HuffmanDecoder() -> HuffmanDecoder`
 
 Create an empty Huffman decoder.
 
@@ -85,7 +85,7 @@ Initialize decoder from code lengths.
 
 #### Encoder Functions
 
-##### `HuffmanEncoder::new() -> HuffmanEncoder`
+##### `HuffmanEncoder() -> HuffmanEncoder`
 
 Create an empty Huffman encoder.
 
@@ -136,7 +136,7 @@ Reverse bit order (for canonical Huffman codes).
 
 ```
 // Initialize from code lengths
-let decoder = HuffmanDecoder::new()
+let decoder = HuffmanDecoder()
 let lengths = [8, 8, 8, 7, 7, 9]  // Code lengths for symbols 0-5
 decoder.init_from_lengths(lengths, 0, 6)
 
@@ -148,7 +148,7 @@ let symbol = decoder.read_symbol(bit_stream)
 
 ```
 // Build encoder from code lengths
-let encoder = HuffmanEncoder::new()
+let encoder = HuffmanEncoder()
 for i = 0; i < symbol_count; i = i + 1 {
   let code = compute_canonical_code(lengths[i], i)
   encoder.set(i, sym_info_make(code, lengths[i]))

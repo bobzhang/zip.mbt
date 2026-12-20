@@ -24,7 +24,7 @@ struct HuffmanDecoder {
 
 ///|
 /// Create a new Huffman decoder
-pub fn HuffmanDecoder::new() -> HuffmanDecoder {
+pub fn HuffmanDecoder::HuffmanDecoder() -> HuffmanDecoder {
   let max_code_bit_length = 15
   let max_symbol_count = litlen_sym_fixed_max + 1
   {
@@ -127,7 +127,7 @@ pub fn HuffmanDecoder::symbols_length(self : HuffmanDecoder) -> Int32 {
 ///|
 /// Fixed Huffman decoder for literal/length symbols (RFC 1951 3.2.6)
 pub let fixed_litlen_decoder : HuffmanDecoder = {
-  let decoder = HuffmanDecoder::new()
+  let decoder = HuffmanDecoder()
   // Fixed code lengths from RFC 1951:
   // - symbols 0-143: 8 bits
   // - symbols 144-255: 9 bits
@@ -156,7 +156,7 @@ pub let fixed_litlen_decoder : HuffmanDecoder = {
 ///|
 /// Fixed Huffman decoder for distance symbols (RFC 1951 3.2.6)
 pub let fixed_dist_decoder : HuffmanDecoder = {
-  let decoder = HuffmanDecoder::new()
+  let decoder = HuffmanDecoder()
   // All 32 distance symbols use 5 bits
   decoder.counts[5] = 32
   for i = 0; i < 32; i = i + 1 {
@@ -198,7 +198,7 @@ struct HuffmanEncoder {
 
 ///|
 /// Create a new Huffman encoder
-pub fn HuffmanEncoder::new() -> HuffmanEncoder {
+pub fn HuffmanEncoder::HuffmanEncoder() -> HuffmanEncoder {
   // Need room for all possible symbols including fixed codes (0-287)
   { codes: Array::make(litlen_sym_fixed_max + 1, 0), max_sym: 0, }
 }
@@ -250,7 +250,7 @@ pub fn reverse_bits(value : Int32, length : Int32) -> Int32 {
 /// Fixed Huffman encoder for literal/length symbols (RFC 1951 3.2.6)
 /// Precomputed codes for fast compression
 pub let fixed_litlen_encoder : HuffmanEncoder = {
-  let encoder = HuffmanEncoder::new()
+  let encoder = HuffmanEncoder()
   // RFC 1951 3.2.6: Fixed Huffman codes
   // Symbols   0-143: 8 bits, codes 00110000-10111111  (0x30-0xBF)
   // Symbols 144-255: 9 bits, codes 110010000-111111111 (0x190-0x1FF)
@@ -288,7 +288,7 @@ pub let fixed_litlen_encoder : HuffmanEncoder = {
 /// Fixed Huffman encoder for distance symbols (RFC 1951 3.2.6)
 /// All 32 distance symbols use 5 bits
 pub let fixed_dist_encoder : HuffmanEncoder = {
-  let encoder = HuffmanEncoder::new()
+  let encoder = HuffmanEncoder()
 
   // All 32 symbols (0-31) use 5 bits
   for i = 0; i < 32; i = i + 1 {
