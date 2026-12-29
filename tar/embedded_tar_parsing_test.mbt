@@ -1,5 +1,5 @@
 /// Tests verifying that embedded tar byte arrays produced by pre-build
-/// (`tar_embed.js`) can be parsed by our TarArchive implementation.
+/// (`tar_embed.mbtx`) can be parsed by our TarArchive implementation.
 /// We validate entry counts, names, sizes, and a few content bytes.
 
 ///|
