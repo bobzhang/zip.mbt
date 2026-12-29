@@ -1,0 +1,60 @@
+----
+import {
+  "moonbitlang/core/json",
+}
+----
+
+///|
+/// Generate expected CRCs for deterministic pseudo-random byte sequences
+/// using reflected polynomial 0xEDB88320.
+const POLY : UInt32 = 0xedb88320U
+
+///|
+fn make_table() -> FixedArray[UInt32] {
+  let table = FixedArray::make(256, 0U)
+  for i in 0..<256 {
+    let mut c = i.reinterpret_as_uint()
+    for _ in 0..<8 {
+      c = if (c & 1U) != 0U { POLY ^ (c >> 1) } else { c >> 1 }
+    }
+    table[i] = c
+  }
+  table
+}
+
+///|
+fn crc32(table : FixedArray[UInt32], bytes : Array[Byte]) -> UInt32 {
+  let mut c = 0xffffffffU
+  for b in bytes {
+    let idx = ((c ^ b.to_uint()) & 0xffU).reinterpret_as_int()
+    c = (c >> 8) ^ table[idx]
+  }
+  c ^ 0xffffffffU
+}
+
+///|
+fn main {
+  let table = make_table()
+  let mut state = 0x12345678U
+  let next_byte = fn() -> Byte {
+    state = state * 1664525U + 1013904223U
+    (state >> 24).to_byte()
+  }
+  let lengths : Array[Int32] = [
+    0, 1, 2, 3, 4, 5, 7, 8, 9, 15, 16, 17, 31, 32, 33, 63, 64, 65, 127, 128, 129,
+    255, 256, 257, 511, 512, 513, 1024, 1536, 2048, 3072, 4096,
+  ]
+  let crcs : Array[UInt32] = []
+  for len in lengths {
+    let arr : Array[Byte] = Array::make(len, b'\x00')
+    for i in 0..<len {
+      arr[i] = next_byte()
+    }
+    crcs.push(crc32(table, arr))
+  }
+  let obj : Map[String, Json] = {
+    "lengths": @json.to_json(lengths),
+    "crcs": @json.to_json(crcs),
+  }
+  println(Json::object(obj).stringify(indent=2))
+}

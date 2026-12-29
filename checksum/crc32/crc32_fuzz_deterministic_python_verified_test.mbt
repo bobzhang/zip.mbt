@@ -1,5 +1,5 @@
 // Deterministic pseudo-random CRC-32 test vectors (Python-aligned)
-// Generated via LCG (seed 0x12345678) using gen_crc32_fuzz_expected.js
+// Generated via LCG (seed 0x12345678) using gen_crc32_fuzz_expected.mbtx
 // Verifies both direct and incremental (chunked) slice-by-8 correctness across varied lengths.
 
 ///|
